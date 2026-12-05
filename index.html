@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>szx · Projects</title>
+  <meta name="description" content="Projects by szx: browser games you can play free on your phone or computer.">
+  <!-- How the link looks when shared (Instagram, iMessage, WhatsApp...) -->
+  <meta property="og:title" content="szx · Projects">
+  <meta property="og:description" content="Selected projects: browser games, free to play.">
+  <meta property="og:image" content="https://szx1209.github.io/Portfolio/images/billiards.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111'/><text x='50' y='66' font-family='Arial' font-weight='700' font-size='42' fill='%23fff' text-anchor='middle'>szx</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --line: #e5e5e5;
+      --text: #111111;
+      --muted: #6b6b6b;
+      --faint: #9a9a9a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e0e0e;
+        --surface: #161616;
+        --line: #2a2a2a;
+        --text: #f2f2f2;
+        --muted: #a0a0a0;
+        --faint: #6e6e6e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 72px 24px 48px; }
+
+    header { padding-bottom: 40px; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
+    .name { font-size: 15px; font-weight: 600; letter-spacing: .02em; margin: 0 0 28px; }
+    h1 {
+      font-size: clamp(32px, 6vw, 48px);
+      font-weight: 500;
+      letter-spacing: -.025em;
+      line-height: 1.1;
+      margin: 0 0 14px;
+      max-width: 16em;
+    }
+    .intro { color: var(--muted); margin: 0; max-width: 36em; font-size: 17px; }
+
+    .label {
+      font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--faint); margin: 0 0 20px;
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+
+    .card {
+      display: flex; flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      color: inherit; text-decoration: none;
+      transition: border-color .2s ease;
+    }
+    .card:hover, .card:focus-visible { border-color: var(--text); outline: none; }
+
+    .thumb { aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--line); }
+    .thumb img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .thumb img { transition: transform .4s ease; }
+    .card:hover .thumb img, .card:focus-visible .thumb img { transform: scale(1.03); }
+
+    .body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .meta { font-size: 13px; color: var(--faint); margin: 0; }
+    .body h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+    .body p.desc { margin: 0; color: var(--muted); font-size: 15px; }
+    .open {
+      margin-top: auto; padding-top: 12px;
+      font-size: 14px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .open .arrow { transition: transform .2s ease; }
+    .card:hover .open .arrow { transform: translateX(3px); }
+
+    .note { margin-top: 32px; color: var(--faint); font-size: 13px; }
+    footer {
+      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 13px;
+    }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="name">szx</p>
+      <h1>Things I've designed and built.</h1>
+      <p class="intro">Browser games that run on any phone or computer.</p>
+    </header>
+
+    <main>
+      <p class="label">Projects</p>
+      <div class="grid">
+        <!--
+          TO ADD A NEW PROJECT: copy one <a class="card"> block below, then change the link,
+          picture, year, name and description.
+        -->
+        <a class="card" href="https://silly-billiards-szx.onrender.com/" target="_blank" rel="noopener">
+          <div class="thumb"><img src="images/billiards.jpg" alt="Silly Billiards home screen" loading="lazy"></div>
+          <div class="body">
+            <p class="meta">2026 · Browser game · Multiplayer</p>
+            <h2>Silly Billiards</h2>
+            <p class="desc">Pool, but the cards cheat. Freeze a ball, curve a shot or slam a pocket shut. Play bots or friends online.</p>
+            <span class="open">Open project <span class="arrow">→</span></span>
+          </div>
+        </a>
+
+        <a class="card" href="https://play-mahjong-online-szx.onrender.com/" target="_blank" rel="noopener">
+          <div class="thumb"><img src="images/mahjong.jpg" alt="Mahjong home screen" loading="lazy" style="object-position: center 30%"></div>
+          <div class="body">
+            <p class="meta">2026 · Browser game · Multiplayer</p>
+            <h2>Mahjong</h2>
+            <p class="desc">Online Mahjong with six rule sets, including Hong Kong, Riichi and Taiwanese, plus a built-in tutorial.</p>
+            <span class="open">Open project <span class="arrow">→</span></span>
+          </div>
+        </a>
+      </div>
+
+      <p class="note">Projects run on free servers. If one takes up to a minute to load, its server is starting up.</p>
+    </main>
+
+    <footer>© 2026 szx</footer>
+  </div>
+</body>
+</html>
