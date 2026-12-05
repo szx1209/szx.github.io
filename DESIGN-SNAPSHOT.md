@@ -4,7 +4,7 @@ This branch keeps the look of the site as of 5 Dec 2026 (commit `ab4b6de`,
 "Add Blackjack"): the "Things I've designed and built." portfolio page with the
 Inter font and a grid of project cards.
 
-- `design-v1-2026-12` (tag): the exact original, never changes.
+- `design-v1-original` (branch): the exact original, never changes.
 - `design-v1` (this branch): the same design, kept up to date with any new
   tools or games added to the live site later.
 
