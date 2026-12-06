@@ -25,3 +25,11 @@ The live site (GitHub Pages) serves the `main` branch. To switch back:
     git push origin main
 
 (Or ask Claude: "revert the site to design-v1".)
+
+## Behind-the-scenes extras kept in this design (6 Dec 2026)
+
+`index.html` here also carries the non-visual improvements from `main`: it wakes
+the game servers when the page opens, has the search title, description and game
+tags, links the icon files, and tells screen readers that games open in a new
+tab. The icon files, `robots.txt`, `sitemap.xml` and `404.html` live on `main`
+and stay there when you revert. The look of the page is unchanged.

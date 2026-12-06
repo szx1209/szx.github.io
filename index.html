@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>szx · Projects</title>
-  <meta name="description" content="Projects by szx: browser games you can play free on your phone or computer.">
+  <title>szx · Free browser games: Mahjong, Billiards, Blackjack, Kart Racing</title>
+  <meta name="description" content="Free browser games by szx: Mahjong, Silly Billiards, Blackjack and Gumdrop Grand Prix. Nothing to download. Play on your phone or computer, against bots or with friends.">
+  <link rel="canonical" href="https://szx1209.github.io/">
   <!-- How the link looks when shared (Instagram, iMessage, WhatsApp...) -->
   <meta property="og:title" content="szx · Projects">
   <meta property="og:description" content="Selected projects: browser games, free to play.">
@@ -15,7 +16,10 @@
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#fafafa">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111'/><text x='50' y='66' font-family='Arial' font-weight='700' font-size='42' fill='%23fff' text-anchor='middle'>szx</text></svg>">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -106,7 +110,101 @@
     }
 
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
   </style>
+  <!-- Tells Google these are games. If you add a game, add it here too (copy one entry). -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Free browser games by szx",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "VideoGame",
+        "name": "Mahjong",
+        "url": "https://play-mahjong-online-szx.onrender.com/",
+        "image": "https://szx1209.github.io/images/mahjong.jpg",
+        "description": "Play Mahjong online with friends or against bots. Six rule sets, including Hong Kong, Riichi and Taiwanese, plus a tutorial if you're new.",
+        "playMode": "MultiPlayer",
+        "gamePlatform": "Web browser",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "szx"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "VideoGame",
+        "name": "Silly Billiards",
+        "url": "https://silly-billiards-szx.onrender.com/",
+        "image": "https://szx1209.github.io/images/billiards.jpg",
+        "description": "Pool where the cards cheat: freeze a ball, curve a shot or slam a pocket shut. Play bots or friends online.",
+        "playMode": "MultiPlayer",
+        "gamePlatform": "Web browser",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "szx"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "VideoGame",
+        "name": "Blackjack",
+        "url": "https://blackjack-szx.onrender.com/",
+        "image": "https://szx1209.github.io/images/blackjack.jpg",
+        "description": "Pick a table from six rule presets, Vegas Strip to European. Play with friends online or with bots, see strategy hints, and keep playing offline.",
+        "playMode": "MultiPlayer",
+        "gamePlatform": "Web browser",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "szx"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "VideoGame",
+        "name": "Gumdrop Grand Prix",
+        "url": "https://gumdrop-racing-game.onrender.com/",
+        "image": "https://szx1209.github.io/images/gumdrop.jpg",
+        "description": "A candy-colored kart race against five rivals. Drift for boosts, grab items, and use your phone as a tilt steering wheel by scanning a QR code.",
+        "playMode": "SinglePlayer",
+        "gamePlatform": "Web browser",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "szx"
+        }
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <div class="wrap">
@@ -129,7 +227,7 @@
             <p class="meta">2026 · Browser game · Play vs bots</p>
             <h2>Gumdrop Grand Prix</h2>
             <p class="desc">A candy-colored kart race against five rivals. Drift for boosts, grab items, and use your phone as a tilt steering wheel by scanning a QR code.</p>
-            <span class="open">Open project <span class="arrow">→</span></span>
+            <span class="open">Open project <span class="arrow">→</span><span class="sr-only"> (opens in a new tab)</span></span>
           </div>
         </a>
 
@@ -139,7 +237,7 @@
             <p class="meta">2026 · Browser game · Play vs bots</p>
             <h2>Blackjack</h2>
             <p class="desc">Casino blackjack with your house rules: six presets from Vegas Strip to European, smart bots and strategy hints. Works offline.</p>
-            <span class="open">Open project <span class="arrow">→</span></span>
+            <span class="open">Open project <span class="arrow">→</span><span class="sr-only"> (opens in a new tab)</span></span>
           </div>
         </a>
 
@@ -149,7 +247,7 @@
             <p class="meta">2026 · Browser game · Multiplayer</p>
             <h2>Silly Billiards</h2>
             <p class="desc">Pool, but the cards cheat. Freeze a ball, curve a shot or slam a pocket shut. Play bots or friends online.</p>
-            <span class="open">Open project <span class="arrow">→</span></span>
+            <span class="open">Open project <span class="arrow">→</span><span class="sr-only"> (opens in a new tab)</span></span>
           </div>
         </a>
 
@@ -159,7 +257,7 @@
             <p class="meta">2026 · Browser game · Multiplayer</p>
             <h2>Mahjong</h2>
             <p class="desc">Online Mahjong with six rule sets, including Hong Kong, Riichi and Taiwanese, plus a built-in tutorial.</p>
-            <span class="open">Open project <span class="arrow">→</span></span>
+            <span class="open">Open project <span class="arrow">→</span><span class="sr-only"> (opens in a new tab)</span></span>
           </div>
         </a>
       </div>
@@ -169,5 +267,12 @@
 
     <footer>© 2026 szx</footer>
   </div>
+
+  <script>
+    // Wake every game server as soon as this page opens, so games load faster when clicked.
+    document.querySelectorAll(".card").forEach(function (card) {
+      fetch(card.href, { mode: "no-cors", cache: "no-store" }).catch(function () {});
+    });
+  </script>
 </body>
 </html>
