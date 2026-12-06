@@ -17,34 +17,28 @@
   <meta property="og:url" content="https://szx1209.github.io/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#f4f5f7">
+  <meta name="theme-color" content="#0c0d10">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     /* Fonts live in /fonts so the page needs nothing from other sites. */
-    @font-face {
-      font-family: "Anybody"; src: url("fonts/anybody.woff2") format("woff2");
-      font-weight: 100 900; font-stretch: 50% 150%; font-display: swap;
-    }
     @font-face {
       font-family: "Schibsted Grotesk"; src: url("fonts/schibsted-grotesk.woff2") format("woff2");
       font-weight: 400 900; font-display: swap;
     }
 
-    /* The page itself stays quiet. Each game brings its own colours (set on its card below). */
+    /* Dark page. Each game adds one colour of its own (--accent, set on its card below). */
     :root {
-      --bg: #f4f5f7;
-      --text: #14161c;
-      --muted: #4d525e;
-      --line: #d5d8de;
-      --display: "Anybody", "Arial Black", Impact, sans-serif;
+      color-scheme: dark;
+      --bg: #0c0d10;
+      --surface: #15171c;
+      --line: #272a32;
+      --text: #f2f3f5;
+      --muted: #a4a9b4;
       --fast: 140ms;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #101216; --text: #f1f2f4; --muted: #a9aeb9; --line: #2b2f38; }
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
@@ -56,49 +50,31 @@
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 48px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 56px 24px 40px; }
 
-    header { margin-bottom: 40px; }
-    .name {
-      font-family: var(--display); font-stretch: 150%; font-weight: 800;
-      font-size: 20px; line-height: 1; margin: 0 0 56px;
-    }
-    h1 {
-      font-family: var(--display); font-weight: 900; font-stretch: 150%;
-      font-size: clamp(52px, 18vw, 200px);
-      line-height: .86; letter-spacing: -.02em;
-      margin: 0 0 .26em -.04em;
-      animation: stretch 900ms cubic-bezier(.2, .8, .2, 1) 80ms both;
-    }
-    h1 span { display: block; white-space: nowrap; }
-    /* The one bit of show: the headline widens into place when the page opens. */
-    @keyframes stretch { from { font-stretch: 50%; } to { font-stretch: 150%; } }
-    .intro { color: var(--muted); margin: 0; max-width: 34em; font-size: 19px; }
+    header { margin-bottom: 32px; }
+    h1 { font-weight: 800; font-size: 40px; line-height: 1.1; letter-spacing: -.025em; margin: 0 0 8px; }
+    .intro { color: var(--muted); margin: 0; max-width: 34em; font-size: 17px; }
 
-    .grid { display: grid; gap: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 
     .card {
-      display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
-      background: var(--panel); color: var(--ink);
-      border-radius: 28px; overflow: hidden;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);  /* keeps the black card visible in dark mode */
+      display: flex; flex-direction: column;
+      background: var(--surface); color: inherit;
+      border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
       text-decoration: none;
+      transition: border-color var(--fast) ease;
     }
-    .card:focus-visible { outline: 4px solid var(--text); outline-offset: 4px; }
+    .card:hover { border-color: var(--accent); }
+    .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-    /* The picture is at least 16:10 and grows to fill the card when the text beside it is taller. */
-    .thumb { position: relative; overflow: hidden; background: var(--panel); }
-    .thumb::before { content: ""; display: block; padding-top: 62.5%; }
-    .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb { aspect-ratio: 16 / 10; overflow: hidden; background: var(--line); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .body { padding: 36px 40px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-    .body h2 {
-      font-family: var(--display); font-weight: 800; font-stretch: 125%;
-      font-size: clamp(34px, 4.3vw, 54px); line-height: .98; letter-spacing: -.01em;
-      margin: 0; overflow-wrap: break-word;
-    }
-    .body p.desc { margin: 0; font-size: 17px; max-width: 30em; opacity: .9; }
-    .meta { font-size: 14px; font-weight: 600; margin: 0; opacity: .8; }
+    .body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .body h2 { font-weight: 700; font-size: 22px; line-height: 1.2; letter-spacing: -.015em; margin: 0; }
+    .body p.desc { margin: 0; color: var(--muted); font-size: 16px; }
+    .meta { font-size: 14px; color: var(--muted); margin: 0; }
     .meta span { white-space: nowrap; }  /* wrap between items, never inside one */
     .sr-only {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -107,51 +83,41 @@
 
     .cta {
       margin-top: auto; padding-top: 14px;
-      display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
     .open {
-      font-weight: 700; font-size: 17px; line-height: 1;
-      background: var(--btn); color: var(--btn-ink);
-      padding: 16px 26px; border-radius: 999px;
-      transition: transform var(--fast) ease;
+      font-weight: 700; font-size: 15px; line-height: 1;
+      background: var(--accent); color: #0c0d10;
+      padding: 12px 22px; border-radius: 8px;
     }
-    .card:hover .open { transform: scale(1.05); }
-    .card:active .open { transform: scale(.98); }
 
     /* Server status: shown only once the script runs */
-    .status { display: none; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+    .status { display: none; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
     .js .status { display: inline-flex; }
     .js .status[hidden] { display: none; }
     .status::before {
-      content: ""; width: 10px; height: 10px; border-radius: 50%;
-      background: transparent; box-shadow: inset 0 0 0 2px var(--ink);
-      animation: pulse 1.2s ease-in-out infinite;
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: #d9a441; animation: pulse 1.2s ease-in-out infinite;
     }
-    .status[data-state="ready"]::before { background: var(--ink); animation: none; }
-    .status[data-state="slow"]::before { animation: none; opacity: .5; }
-    @keyframes pulse { 50% { opacity: .25; } }
+    .status[data-state="ready"]::before { background: #4fce8a; animation: none; }
+    .status[data-state="slow"]::before { background: var(--muted); animation: none; }
+    @keyframes pulse { 50% { opacity: .3; } }
 
-    .note { margin: 32px 0 0; color: var(--muted); font-size: 15px; max-width: 44em; }
+    .note { margin: 28px 0 0; color: var(--muted); font-size: 14px; max-width: 40em; }
     footer {
-      margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
       color: var(--muted); font-size: 14px;
     }
 
-    @media (max-width: 760px) {
-      .wrap { padding: 20px 14px 40px; }
-      .name { margin-bottom: 40px; }
-      header { margin-bottom: 28px; }
-      .intro { font-size: 17px; }
-      .grid { gap: 14px; }
-      .card { grid-template-columns: 1fr; border-radius: 22px; }
-      .body { padding: 22px 22px 26px; gap: 10px; }
-      .body p.desc { font-size: 16px; }
+    @media (max-width: 720px) {
+      .wrap { padding: 32px 16px 32px; }
+      header { margin-bottom: 24px; }
+      h1 { font-size: 32px; }
+      .grid { grid-template-columns: 1fr; gap: 16px; }
+      .body { padding: 16px 18px 18px; }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; animation: none !important; }
-      .card:hover .open { transform: none; }
-    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
   </style>
   <!-- Tells Google these are games. If you add a game, add it here too (copy one entry). -->
   <script type="application/ld+json">
@@ -247,9 +213,8 @@
 <body>
   <div class="wrap">
     <header>
-      <p class="name">szx</p>
-      <h1><span>Pick a</span> <span>game.</span></h1>
-      <p class="intro">Free in your browser. Nothing to download. Play on your phone or computer, against bots or with friends.</p>
+      <h1>Games by szx</h1>
+      <p class="intro">Four games I built. They're free and run in the browser, on a phone or a computer.</p>
     </header>
 
     <main>
@@ -257,63 +222,63 @@
         <!--
           Projects are listed oldest first. TO ADD A NEW PROJECT: copy one <a class="card"> block
           below, paste it at the END of the list, then change the link, picture, year, name and description.
-          The style="..." on each card is that game's colours: --panel is the background, --ink the text,
-          --btn the button and --btn-ink the button's text. Pick them from the game's own picture.
+          The style="--accent:..." on each card is that game's colour, used for its Play button.
+          Pick a light, bright colour from the game's own picture.
         -->
-        <a class="card" style="--panel:#124e34; --ink:#f6f1e1; --btn:#f6f1e1; --btn-ink:#0e3b27" href="https://play-mahjong-online-szx.onrender.com/" target="_blank" rel="noopener">
+        <a class="card" style="--accent:#8fd6ae" href="https://play-mahjong-online-szx.onrender.com/" target="_blank" rel="noopener">
           <div class="thumb"><img src="images/mahjong.jpg" alt="Mahjong logo" loading="lazy"></div>
           <div class="body">
             <h2>Mahjong</h2>
-            <p class="desc">Play Mahjong online with friends or against bots. Six rule sets, including Hong Kong, Riichi and Taiwanese, plus a tutorial if you're new.</p>
+            <p class="desc">Six rule sets, Hong Kong and Riichi among them. Play with friends or against bots. There's a tutorial if you've never played.</p>
             <p class="meta"><span>Online multiplayer</span>, <span>2026</span></p>
             <div class="cta">
-              <span class="open">Play Mahjong<span class="sr-only"> (opens in a new tab)</span></span>
+              <span class="open">Play<span class="sr-only"> Mahjong (opens in a new tab)</span></span>
               <span class="status" data-state="waking">Waking up…</span>
             </div>
           </div>
         </a>
 
-        <a class="card" style="--panel:#2c4df2; --ink:#ffffff; --btn:#ffd23f; --btn-ink:#1a1a3a" href="https://silly-billiards-szx.onrender.com/" target="_blank" rel="noopener">
+        <a class="card" style="--accent:#ffd23f" href="https://silly-billiards-szx.onrender.com/" target="_blank" rel="noopener">
           <div class="thumb"><img src="images/billiards.jpg" alt="Silly Billiards logo" loading="lazy"></div>
           <div class="body">
             <h2>Silly Billiards</h2>
-            <p class="desc">Pool where the cards cheat: freeze a ball, curve a shot or slam a pocket shut. Play bots or friends online.</p>
+            <p class="desc">Pool, except you're dealt cards that cheat. Freeze a ball, curve a shot, slam a pocket shut. Against bots or friends.</p>
             <p class="meta"><span>Online multiplayer</span>, <span>2026</span></p>
             <div class="cta">
-              <span class="open">Play Silly Billiards<span class="sr-only"> (opens in a new tab)</span></span>
+              <span class="open">Play<span class="sr-only"> Silly Billiards (opens in a new tab)</span></span>
               <span class="status" data-state="waking">Waking up…</span>
             </div>
           </div>
         </a>
 
-        <a class="card" style="--panel:#0c0c0e; --ink:#f7efe6; --btn:#ffb648; --btn-ink:#1b1206" href="https://blackjack-szx.onrender.com/" target="_blank" rel="noopener">
+        <a class="card" style="--accent:#ffb648" href="https://blackjack-szx.onrender.com/" target="_blank" rel="noopener">
           <div class="thumb"><img src="images/blackjack.jpg" alt="Blackjack home screen" loading="lazy"></div>
           <div class="body">
             <h2>Blackjack</h2>
-            <p class="desc">Pick a table from six rule presets, Vegas Strip to European. Play with friends online or with bots, see strategy hints, and keep playing offline.</p>
+            <p class="desc">Six tables with different house rules, Vegas Strip to European. Turn on hints if you want them. Works offline too.</p>
             <p class="meta"><span>Online multiplayer</span>, <span>2026</span></p>
             <div class="cta">
-              <span class="open">Play Blackjack<span class="sr-only"> (opens in a new tab)</span></span>
+              <span class="open">Play<span class="sr-only"> Blackjack (opens in a new tab)</span></span>
               <span class="status" data-state="waking">Waking up…</span>
             </div>
           </div>
         </a>
 
-        <a class="card" style="--panel:#ffa3c7; --ink:#2b1026; --btn:#2b1026; --btn-ink:#ffffff" href="https://gumdrop-racing-game.onrender.com/" target="_blank" rel="noopener">
+        <a class="card" style="--accent:#ff9ec4" href="https://gumdrop-racing-game.onrender.com/" target="_blank" rel="noopener">
           <div class="thumb"><img src="images/gumdrop.jpg" alt="Gumdrop Grand Prix starting grid" loading="lazy"></div>
           <div class="body">
             <h2>Gumdrop Grand Prix</h2>
-            <p class="desc">A candy-colored kart race against five rivals. Drift for boosts, grab items, and use your phone as a tilt steering wheel by scanning a QR code.</p>
+            <p class="desc">Kart racing against five bots. Scan the QR code and your phone becomes the steering wheel, so you tilt to turn.</p>
             <p class="meta"><span>Solo vs bots</span>, <span>2026</span></p>
             <div class="cta">
-              <span class="open">Play Gumdrop Grand Prix<span class="sr-only"> (opens in a new tab)</span></span>
+              <span class="open">Play<span class="sr-only"> Gumdrop Grand Prix (opens in a new tab)</span></span>
               <span class="status" data-state="waking">Waking up…</span>
             </div>
           </div>
         </a>
       </div>
 
-      <p class="note">These run on free servers that go to sleep when nobody is playing. They start waking up as soon as you open this page, so each one is usually ready by the time you pick it.</p>
+      <p class="note">The games sit on free servers that sleep when nobody's playing. Opening this page wakes them up, which can take a minute.</p>
     </main>
 
     <footer>© 2026 szx</footer>
