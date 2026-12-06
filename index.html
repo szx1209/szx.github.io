@@ -3,19 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>szx · Projects</title>
-  <meta name="description" content="Projects by szx. Free browser games. Nothing to download. Play on your phone or computer, against bots or with friends.">
+  <title>szx · Free browser games: Mahjong, Billiards, Blackjack, Kart Racing</title>
+  <meta name="description" content="Free browser games by szx: Mahjong, Silly Billiards, Blackjack and Gumdrop Grand Prix. Nothing to download. Play on your phone or computer, against bots or with friends.">
+  <link rel="canonical" href="https://szx1209.github.io/">
   <!-- How the link looks when shared (Instagram, iMessage, WhatsApp...) -->
   <meta property="og:title" content="szx · Projects">
   <meta property="og:description" content="Free browser games. Nothing to download. Play on your phone or computer, against bots or with friends.">
   <meta property="og:image" content="https://szx1209.github.io/images/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="szx: free browser games">
+  <meta property="og:site_name" content="szx">
   <meta property="og:url" content="https://szx1209.github.io/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#fafafa">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111'/><text x='50' y='66' font-family='Arial' font-weight='700' font-size='42' fill='%23fff' text-anchor='middle'>szx</text></svg>">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -94,10 +100,34 @@
 
     .body { padding: var(--s5); display: flex; flex-direction: column; gap: var(--s2); flex: 1; }
     .meta { font-size: 12px; color: var(--faint); margin: 0; }
+    .meta span { white-space: nowrap; }  /* wrap between items, never inside one */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+
+    /* Server status: shown only once the script runs */
+    .status {
+      display: none; align-items: center; gap: var(--s2);
+      font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500;
+      font-size: 12px; color: var(--faint);
+    }
+    .js .status { display: inline-flex; }
+    .js .status[hidden] { display: none; }
+    .status::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: #b7791f; animation: pulse 1.2s ease-in-out infinite;
+    }
+    .status[data-state="ready"]::before { background: var(--brand); animation: none; }
+    .status[data-state="slow"]::before { background: var(--faint); animation: none; }
+    @keyframes pulse { 50% { opacity: .3; } }
     .body h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
     .body p.desc { margin: 0; color: var(--muted); font-size: 15px; }
-    .open {
+    .cta {
       margin-top: auto; padding-top: var(--s3);
+      display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap;
+    }
+    .open {
       font-size: 14px; font-weight: 600; color: var(--brand);
       display: inline-flex; align-items: center; gap: var(--s2);
     }
@@ -110,8 +140,98 @@
       color: var(--faint); font-size: 13px;
     }
 
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .card:hover, .card:focus-visible { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .card:hover, .card:focus-visible { transform: none; } }
   </style>
+  <!-- Tells Google these are games. If you add a game, add it here too (copy one entry). -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Free browser games by szx",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "VideoGame",
+        "name": "Mahjong",
+        "url": "https://play-mahjong-online-szx.onrender.com/",
+        "image": "https://szx1209.github.io/images/mahjong.jpg",
+        "description": "Play Mahjong online with friends or against bots. Six rule sets, including Hong Kong, Riichi and Taiwanese, plus a tutorial if you're new.",
+        "playMode": "MultiPlayer",
+        "gamePlatform": "Web browser",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "szx"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "VideoGame",
+        "name": "Silly Billiards",
+        "url": "https://silly-billiards-szx.onrender.com/",
+        "image": "https://szx1209.github.io/images/billiards.jpg",
+        "description": "Pool where the cards cheat: freeze a ball, curve a shot or slam a pocket shut. Play bots or friends online.",
+        "playMode": "MultiPlayer",
+        "gamePlatform": "Web browser",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "szx"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "VideoGame",
+        "name": "Blackjack",
+        "url": "https://blackjack-szx.onrender.com/",
+        "image": "https://szx1209.github.io/images/blackjack.jpg",
+        "description": "Pick a table from six rule presets, Vegas Strip to European. Play with friends online or with bots, see strategy hints, and keep playing offline.",
+        "playMode": "MultiPlayer",
+        "gamePlatform": "Web browser",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "szx"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "VideoGame",
+        "name": "Gumdrop Grand Prix",
+        "url": "https://gumdrop-racing-game.onrender.com/",
+        "image": "https://szx1209.github.io/images/gumdrop.jpg",
+        "description": "A candy-colored kart race against five rivals. Drift for boosts, grab items, and use your phone as a tilt steering wheel by scanning a QR code.",
+        "playMode": "SinglePlayer",
+        "gamePlatform": "Web browser",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "szx"
+        }
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <div class="wrap">
@@ -131,47 +251,78 @@
         <a class="card" href="https://play-mahjong-online-szx.onrender.com/" target="_blank" rel="noopener">
           <div class="thumb"><img src="images/mahjong.jpg" alt="Mahjong logo" loading="lazy"></div>
           <div class="body">
-            <p class="meta">2026 · Browser game · Online multiplayer</p>
+            <p class="meta"><span>2026</span> · <span>Browser game</span> · <span>Online multiplayer</span></p>
             <h2>Mahjong</h2>
             <p class="desc">Play Mahjong online with friends or against bots. Six rule sets, including Hong Kong, Riichi and Taiwanese, plus a tutorial if you're new.</p>
-            <span class="open">Play now <span class="arrow">→</span></span>
+            <div class="cta">
+              <span class="open">Play now <span class="arrow">→</span><span class="sr-only"> (opens in a new tab)</span></span>
+              <span class="status" data-state="waking">Waking up…</span>
+            </div>
           </div>
         </a>
 
         <a class="card" href="https://silly-billiards-szx.onrender.com/" target="_blank" rel="noopener">
           <div class="thumb"><img src="images/billiards.jpg" alt="Silly Billiards logo" loading="lazy"></div>
           <div class="body">
-            <p class="meta">2026 · Browser game · Online multiplayer</p>
+            <p class="meta"><span>2026</span> · <span>Browser game</span> · <span>Online multiplayer</span></p>
             <h2>Silly Billiards</h2>
             <p class="desc">Pool where the cards cheat: freeze a ball, curve a shot or slam a pocket shut. Play bots or friends online.</p>
-            <span class="open">Play now <span class="arrow">→</span></span>
+            <div class="cta">
+              <span class="open">Play now <span class="arrow">→</span><span class="sr-only"> (opens in a new tab)</span></span>
+              <span class="status" data-state="waking">Waking up…</span>
+            </div>
           </div>
         </a>
 
         <a class="card" href="https://blackjack-szx.onrender.com/" target="_blank" rel="noopener">
           <div class="thumb"><img src="images/blackjack.jpg" alt="Blackjack home screen" loading="lazy"></div>
           <div class="body">
-            <p class="meta">2026 · Browser game · Online multiplayer</p>
+            <p class="meta"><span>2026</span> · <span>Browser game</span> · <span>Online multiplayer</span></p>
             <h2>Blackjack</h2>
             <p class="desc">Pick a table from six rule presets, Vegas Strip to European. Play with friends online or with bots, see strategy hints, and keep playing offline.</p>
-            <span class="open">Play now <span class="arrow">→</span></span>
+            <div class="cta">
+              <span class="open">Play now <span class="arrow">→</span><span class="sr-only"> (opens in a new tab)</span></span>
+              <span class="status" data-state="waking">Waking up…</span>
+            </div>
           </div>
         </a>
+
         <a class="card" href="https://gumdrop-racing-game.onrender.com/" target="_blank" rel="noopener">
           <div class="thumb"><img src="images/gumdrop.jpg" alt="Gumdrop Grand Prix starting grid" loading="lazy"></div>
           <div class="body">
-            <p class="meta">2026 · Browser game · Solo vs bots</p>
+            <p class="meta"><span>2026</span> · <span>Browser game</span> · <span>Solo vs bots</span></p>
             <h2>Gumdrop Grand Prix</h2>
             <p class="desc">A candy-colored kart race against five rivals. Drift for boosts, grab items, and use your phone as a tilt steering wheel by scanning a QR code.</p>
-            <span class="open">Play now <span class="arrow">→</span></span>
+            <div class="cta">
+              <span class="open">Play now <span class="arrow">→</span><span class="sr-only"> (opens in a new tab)</span></span>
+              <span class="status" data-state="waking">Waking up…</span>
+            </div>
           </div>
         </a>
       </div>
 
-      <p class="note">These run on free servers, so the first load can take up to a minute while the server wakes up.</p>
+      <p class="note">These run on free servers that go to sleep when nobody is playing. They start waking up as soon as you open this page, so each one is usually ready by the time you pick it.</p>
     </main>
 
     <footer>© 2026 szx</footer>
   </div>
+
+  <script>
+    // Wake every game server as soon as this page opens, and show when each one is ready.
+    // Free servers can take up to a minute to start, so this usually hides most of the wait.
+    document.documentElement.classList.add("js");
+    document.querySelectorAll(".card").forEach(function (card) {
+      var status = card.querySelector(".status");
+      if (!status) return;
+      function set(state, text) {
+        if (status.dataset.state === "ready") return;
+        status.dataset.state = state; status.textContent = text;
+      }
+      var timer = setTimeout(function () { set("slow", "Still starting"); }, 90000);
+      fetch(card.href, { mode: "no-cors", cache: "no-store" })
+        .then(function () { clearTimeout(timer); set("ready", "Ready"); })
+        .catch(function () { clearTimeout(timer); status.hidden = true; });  // can't tell, so show nothing
+    });
+  </script>
 </body>
 </html>
